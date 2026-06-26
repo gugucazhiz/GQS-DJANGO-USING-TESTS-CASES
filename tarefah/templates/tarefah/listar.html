@@ -1,0 +1,9 @@
+{% for tarefa in tarefah %}
+<li>
+<s>{{ tarefa.titulo }}</s>
+{{ tarefa.descricao }}
+</li>
+
+{% empty %}
+<p>Nenhuma tarefa cadastrada.</p>
+{% endfor %}

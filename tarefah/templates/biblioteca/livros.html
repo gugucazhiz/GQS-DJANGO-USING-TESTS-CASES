@@ -1,0 +1,25 @@
+<h1>Biblioteca</h1>
+
+<a href="{% url 'criar_livro' %}">Cadastrar Livro</a>
+<a href="{% url 'criar_autor' %}">Cadastrar Autor</a>
+
+<hr>
+
+{% for livro in livros %}
+    <div>
+        <h3>{{ livro.titulo }}</h3>
+        <p>Ano: {{ livro.ano }}</p>
+        <p>Autor: {{ livro.autor.nome }}</p>
+
+        {% if livro.disponivel %}
+            <p style="color: green;">Disponível</p>
+            <a href="{% url 'emprestar_livro' livro.id %}">Emprestar</a>
+        {% else %}
+            <p style="color: red;">Emprestado</p>
+        {% endif %}
+    </div>
+
+    <hr>
+{% empty %}
+    <p>Nenhum livro cadastrado.</p>
+{% endfor %}

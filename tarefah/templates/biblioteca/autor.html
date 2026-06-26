@@ -1,0 +1,17 @@
+<h1>Biblioteca</h1>
+
+<a href="{% url 'criar_livro' %}">Cadastrar Livro</a>
+<a href="{% url 'criar_autor' %}">Cadastrar Autor</a>
+
+<hr>
+
+{% for at in autor %}
+    <div>
+        <p>nome: {{ at.nome }}</p>
+        <p>Autor: {{ at.nacionalidade }}</p>
+    </div>
+
+    <hr>
+{% empty %}
+    <p>Nenhum autor cadastrado.</p>
+{% endfor %}
